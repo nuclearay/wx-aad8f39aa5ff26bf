@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-11-21T12:19:21+00:00",
+ "fetchedAt": "2026-11-23T12:10:07+00:00",
  "source": "pollen.com (IQVIA) public forecast (fallback: Google Pollen API failed)",
  "location": {
   "zip": "33764",
@@ -9,8 +9,8 @@
  "scale": "upi 0-5 mapped from pollen.com index 0-12",
  "days": [
   {
-   "date": "2026-11-21",
-   "index": 3.6,
+   "date": "2026-11-23",
+   "index": 4.0,
    "types": {
     "WEED": {
      "name": "Weed",
@@ -89,8 +89,8 @@
    ]
   },
   {
-   "date": "2026-11-22",
-   "index": 3.6,
+   "date": "2026-11-24",
+   "index": 4.5,
    "types": {
     "WEED": {
      "name": "Weed",
@@ -167,6 +167,60 @@
      }
     }
    ]
+  },
+  {
+   "date": "2026-11-25",
+   "index": 4.4,
+   "types": {
+    "OVERALL": {
+     "name": "Overall",
+     "inSeason": true,
+     "upi": 2,
+     "category": "Low",
+     "color": {
+      "red": 0.5176471,
+      "green": 0.8117647,
+      "blue": 0.2
+     }
+    }
+   },
+   "plants": []
+  },
+  {
+   "date": "2026-11-26",
+   "index": 1.7,
+   "types": {
+    "OVERALL": {
+     "name": "Overall",
+     "inSeason": true,
+     "upi": 1,
+     "category": "Very Low",
+     "color": {
+      "red": 0.0,
+      "green": 0.6,
+      "blue": 0.3
+     }
+    }
+   },
+   "plants": []
+  },
+  {
+   "date": "2026-11-27",
+   "index": 4.7,
+   "types": {
+    "OVERALL": {
+     "name": "Overall",
+     "inSeason": true,
+     "upi": 2,
+     "category": "Low",
+     "color": {
+      "red": 0.5176471,
+      "green": 0.8117647,
+      "blue": 0.2
+     }
+    }
+   },
+   "plants": []
   }
  ]
 }
