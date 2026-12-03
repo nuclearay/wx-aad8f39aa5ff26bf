@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-01T12:12:11+00:00",
+ "fetchedAt": "2026-12-03T12:12:02+00:00",
  "source": "pollen.com (IQVIA) public forecast (fallback: Google Pollen API failed)",
  "location": {
   "zip": "33764",
@@ -9,171 +9,33 @@
  "scale": "upi 0-5 mapped from pollen.com index 0-12",
  "days": [
   {
-   "date": "2026-12-01",
-   "index": 1.3,
-   "types": {
-    "WEED": {
-     "name": "Weed",
-     "inSeason": true,
-     "upi": 1,
-     "category": "Very Low",
-     "color": {
-      "red": 0.0,
-      "green": 0.6,
-      "blue": 0.3
-     }
-    },
-    "GRASS": {
-     "name": "Grass",
-     "inSeason": true,
-     "upi": 1,
-     "category": "Very Low",
-     "color": {
-      "red": 0.0,
-      "green": 0.6,
-      "blue": 0.3
-     }
-    },
-    "TREE": {
-     "name": "Tree",
-     "inSeason": true,
-     "upi": 1,
-     "category": "Very Low",
-     "color": {
-      "red": 0.0,
-      "green": 0.6,
-      "blue": 0.3
-     }
-    }
-   },
-   "plants": [
-    {
-     "code": "Composites",
-     "name": "Composites",
-     "type": "WEED",
-     "inSeason": true,
-     "upi": 1,
-     "category": "Very Low",
-     "color": {
-      "red": 0.0,
-      "green": 0.6,
-      "blue": 0.3
-     }
-    },
-    {
-     "code": "Grasses",
-     "name": "Grasses",
-     "type": "GRASS",
-     "inSeason": true,
-     "upi": 1,
-     "category": "Very Low",
-     "color": {
-      "red": 0.0,
-      "green": 0.6,
-      "blue": 0.3
-     }
-    },
-    {
-     "code": "Phoenix",
-     "name": "Palm",
-     "type": "TREE",
-     "inSeason": true,
-     "upi": 1,
-     "category": "Very Low",
-     "color": {
-      "red": 0.0,
-      "green": 0.6,
-      "blue": 0.3
-     }
-    }
-   ]
-  },
-  {
-   "date": "2026-12-02",
-   "index": 1.3,
-   "types": {
-    "WEED": {
-     "name": "Weed",
-     "inSeason": true,
-     "upi": 1,
-     "category": "Very Low",
-     "color": {
-      "red": 0.0,
-      "green": 0.6,
-      "blue": 0.3
-     }
-    },
-    "GRASS": {
-     "name": "Grass",
-     "inSeason": true,
-     "upi": 1,
-     "category": "Very Low",
-     "color": {
-      "red": 0.0,
-      "green": 0.6,
-      "blue": 0.3
-     }
-    },
-    "TREE": {
-     "name": "Tree",
-     "inSeason": true,
-     "upi": 1,
-     "category": "Very Low",
-     "color": {
-      "red": 0.0,
-      "green": 0.6,
-      "blue": 0.3
-     }
-    }
-   },
-   "plants": [
-    {
-     "code": "Composites",
-     "name": "Composites",
-     "type": "WEED",
-     "inSeason": true,
-     "upi": 1,
-     "category": "Very Low",
-     "color": {
-      "red": 0.0,
-      "green": 0.6,
-      "blue": 0.3
-     }
-    },
-    {
-     "code": "Grasses",
-     "name": "Grasses",
-     "type": "GRASS",
-     "inSeason": true,
-     "upi": 1,
-     "category": "Very Low",
-     "color": {
-      "red": 0.0,
-      "green": 0.6,
-      "blue": 0.3
-     }
-    },
-    {
-     "code": "Phoenix",
-     "name": "Palm",
-     "type": "TREE",
-     "inSeason": true,
-     "upi": 1,
-     "category": "Very Low",
-     "color": {
-      "red": 0.0,
-      "green": 0.6,
-      "blue": 0.3
-     }
-    }
-   ]
-  },
-  {
    "date": "2026-12-03",
-   "index": 3.4,
+   "index": 4.2,
    "types": {
-    "OVERALL": {
-     "name": "Overall",
+    "WEED": {
+     "name": "Weed",
+     "inSeason": true,
+     "upi": 2,
+     "category": "Low",
+     "color": {
+      "red": 0.5176471,
+      "green": 0.8117647,
+      "blue": 0.2
+     }
+    },
+    "GRASS": {
+     "name": "Grass",
+     "inSeason": true,
+     "upi": 2,
+     "category": "Low",
+     "color": {
+      "red": 0.5176471,
+      "green": 0.8117647,
+      "blue": 0.2
+     }
+    },
+    "TREE": {
+     "name": "Tree",
      "inSeason": true,
      "upi": 2,
      "category": "Low",
@@ -184,11 +46,131 @@
      }
     }
    },
-   "plants": []
+   "plants": [
+    {
+     "code": "Composites",
+     "name": "Composites",
+     "type": "WEED",
+     "inSeason": true,
+     "upi": 2,
+     "category": "Low",
+     "color": {
+      "red": 0.5176471,
+      "green": 0.8117647,
+      "blue": 0.2
+     }
+    },
+    {
+     "code": "Grasses",
+     "name": "Grasses",
+     "type": "GRASS",
+     "inSeason": true,
+     "upi": 2,
+     "category": "Low",
+     "color": {
+      "red": 0.5176471,
+      "green": 0.8117647,
+      "blue": 0.2
+     }
+    },
+    {
+     "code": "Phoenix",
+     "name": "Palm",
+     "type": "TREE",
+     "inSeason": true,
+     "upi": 2,
+     "category": "Low",
+     "color": {
+      "red": 0.5176471,
+      "green": 0.8117647,
+      "blue": 0.2
+     }
+    }
+   ]
   },
   {
    "date": "2026-12-04",
-   "index": 4.9,
+   "index": 2.8,
+   "types": {
+    "WEED": {
+     "name": "Weed",
+     "inSeason": true,
+     "upi": 2,
+     "category": "Low",
+     "color": {
+      "red": 0.5176471,
+      "green": 0.8117647,
+      "blue": 0.2
+     }
+    },
+    "GRASS": {
+     "name": "Grass",
+     "inSeason": true,
+     "upi": 2,
+     "category": "Low",
+     "color": {
+      "red": 0.5176471,
+      "green": 0.8117647,
+      "blue": 0.2
+     }
+    },
+    "TREE": {
+     "name": "Tree",
+     "inSeason": true,
+     "upi": 2,
+     "category": "Low",
+     "color": {
+      "red": 0.5176471,
+      "green": 0.8117647,
+      "blue": 0.2
+     }
+    }
+   },
+   "plants": [
+    {
+     "code": "Composites",
+     "name": "Composites",
+     "type": "WEED",
+     "inSeason": true,
+     "upi": 2,
+     "category": "Low",
+     "color": {
+      "red": 0.5176471,
+      "green": 0.8117647,
+      "blue": 0.2
+     }
+    },
+    {
+     "code": "Grasses",
+     "name": "Grasses",
+     "type": "GRASS",
+     "inSeason": true,
+     "upi": 2,
+     "category": "Low",
+     "color": {
+      "red": 0.5176471,
+      "green": 0.8117647,
+      "blue": 0.2
+     }
+    },
+    {
+     "code": "Phoenix",
+     "name": "Palm",
+     "type": "TREE",
+     "inSeason": true,
+     "upi": 2,
+     "category": "Low",
+     "color": {
+      "red": 0.5176471,
+      "green": 0.8117647,
+      "blue": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "date": "2026-12-05",
+   "index": 5.1,
    "types": {
     "OVERALL": {
      "name": "Overall",
@@ -205,7 +187,25 @@
    "plants": []
   },
   {
-   "date": "2026-12-05",
+   "date": "2026-12-06",
+   "index": 5.4,
+   "types": {
+    "OVERALL": {
+     "name": "Overall",
+     "inSeason": true,
+     "upi": 3,
+     "category": "Moderate",
+     "color": {
+      "red": 1,
+      "green": 0.8,
+      "blue": 0
+     }
+    }
+   },
+   "plants": []
+  },
+  {
+   "date": "2026-12-07",
    "index": 5.6,
    "types": {
     "OVERALL": {
