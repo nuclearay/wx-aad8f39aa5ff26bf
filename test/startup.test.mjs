@@ -233,7 +233,8 @@ test('dashboard startup, cache age, layouts, and offline shell', async () => {
           hl: r.querySelector('.hl').textContent
         })),
         align,
-        size: document.getElementById('szb').textContent,
+        sizeBtn: !!document.getElementById('szb'),
+        storedSize: localStorage.getItem('wxSize'),
         cls: document.documentElement.className,
         pollen: document.querySelectorAll('#t-pol .pring').length,
         fit: rows.every(r => r.scrollWidth <= r.clientWidth + 2)
@@ -252,8 +253,10 @@ test('dashboard startup, cache age, layouts, and offline shell', async () => {
     assert.ok(cols[3] > cols[1] && cols[4] > cols[3] * 0.9, first.align.cols);
     assert.equal(first.temp.includes('71'), true);
     assert.equal(first.upd.includes('as of'), false);
-    assert.equal(first.size, 'SMALL');
-    assert.match(first.cls, /size-current/);
+    assert.equal(first.sizeBtn, false);
+    assert.equal(first.storedSize, 'big');
+    assert.match(first.cls, /size-big/);
+    assert.doesNotMatch(first.cls, /size-current/);
     assert.equal(first.pollen, 3);
     assert.equal(first.fit, true);
     const refit = await page.evaluate(() => {
@@ -282,26 +285,61 @@ test('dashboard startup, cache age, layouts, and offline shell', async () => {
     assert.ok(pollenURLs.every(u => !u.includes('_=')));
 
     await mkdir(ARTIFACTS, {recursive: true});
-    await page.screenshot({path: join(ARTIFACTS, 'small-mobile.png'), fullPage: true});
-
-    await page.click('#szb');
-    await page.waitForFunction(() => document.documentElement.classList.contains('size-big') && document.getElementById('szb').textContent === 'BIG');
-    await page.waitForFunction(() => document.querySelectorAll('#days .d').length === 10);
+    await page.screenshot({path: join(ARTIFACTS, 'big-mobile.png')});
     const big = await page.evaluate(() => ({
       rows: document.querySelectorAll('#days .d').length,
       fit: [...document.querySelectorAll('#days .d')].every(r => r.scrollWidth <= r.clientWidth + 2),
       temp: document.querySelector('#now .big').textContent,
       pollen: document.querySelectorAll('#t-pol .pring').length,
-      chart: !!document.querySelector('#sky24 svg')
+      chart: !!document.querySelector('#sky24 svg'),
+      page: document.documentElement.dataset.page
     }));
     assert.equal(big.rows, 10);
     assert.equal(big.fit, true);
     assert.equal(big.temp.includes('71'), true);
     assert.equal(big.pollen, 3);
     assert.equal(big.chart, true);
-    await page.screenshot({path: join(ARTIFACTS, 'big-mobile.png'), fullPage: true});
-    await page.click('#szb');
-    await page.waitForFunction(() => document.documentElement.classList.contains('size-current'));
+    assert.equal(big.page, '0');
+    const swipe = await page.evaluate(() => {
+      const deck = document.getElementById('deck');
+      const svg = document.querySelector('#sky24 svg');
+      const fire = (type, x, y, target) => target.dispatchEvent(new PointerEvent(type, {bubbles: true, cancelable: true, clientX: x, clientY: y, pointerId: 1, pointerType: 'touch', isPrimary: true}));
+      const box = svg.getBoundingClientRect();
+      fire('pointerdown', box.left + 40, box.top + 30, svg);
+      fire('pointermove', box.left + 140, box.top + 32, svg);
+      fire('pointerup', box.left + 140, box.top + 32, svg);
+      const afterHoriz = document.documentElement.dataset.page;
+      const cross = svg.querySelector('#xh').getAttribute('visibility');
+      fire('pointerdown', 180, 500, deck);
+      fire('pointermove', 180, 360, deck);
+      fire('pointerup', 180, 280, deck);
+      return {afterHoriz, cross, page: document.documentElement.dataset.page, y: deck.style.transform};
+    });
+    assert.equal(swipe.afterHoriz, '0');
+    assert.equal(swipe.cross, 'visible');
+    assert.equal(swipe.page, '1');
+    assert.match(swipe.y, /translateY\(-844px\)/);
+    await page.evaluate(() => pageTo(0));
+    await page.waitForFunction(() => document.documentElement.dataset.page === '0');
+
+    const remembered = await browser.newPage();
+    await remembered.setViewport({width: 390, height: 844, deviceScaleFactor: 1, isMobile: true});
+    await remembered.evaluateOnNewDocument(() => localStorage.setItem('wxSize', 'current'));
+    await attach(remembered);
+    await remembered.goto(origin + '?size=current', {waitUntil: 'domcontentloaded', timeout: 30000});
+    await remembered.waitForFunction(() => document.body.dataset.loaded === '1', {timeout: 15000});
+    const fellBack = await remembered.evaluate(() => ({
+      cls: document.documentElement.className,
+      stored: localStorage.getItem('wxSize'),
+      size: new URL(location.href).searchParams.get('size'),
+      btn: !!document.getElementById('szb')
+    }));
+    assert.match(fellBack.cls, /size-big/);
+    assert.doesNotMatch(fellBack.cls, /size-current/);
+    assert.equal(fellBack.stored, 'big');
+    assert.equal(fellBack.size, null);
+    assert.equal(fellBack.btn, false);
+    await remembered.close();
 
     const savedAt = Date.now() - 2 * 60 * 60 * 1000;
     await page.evaluate(at => {
