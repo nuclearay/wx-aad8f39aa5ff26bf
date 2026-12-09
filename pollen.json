@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-07T12:08:23+00:00",
+ "fetchedAt": "2026-12-09T12:10:51+00:00",
  "source": "pollen.com (IQVIA) public forecast (fallback: Google Pollen API failed)",
  "location": {
   "zip": "33764",
@@ -9,182 +9,182 @@
  "scale": "upi 0-5 mapped from pollen.com index 0-12",
  "days": [
   {
-   "date": "2026-12-07",
-   "index": 3.4,
-   "types": {
-    "WEED": {
-     "name": "Weed",
-     "inSeason": true,
-     "upi": 2,
-     "category": "Low",
-     "color": {
-      "red": 0.5176471,
-      "green": 0.8117647,
-      "blue": 0.2
-     }
-    },
-    "GRASS": {
-     "name": "Grass",
-     "inSeason": true,
-     "upi": 2,
-     "category": "Low",
-     "color": {
-      "red": 0.5176471,
-      "green": 0.8117647,
-      "blue": 0.2
-     }
-    }
-   },
-   "plants": [
-    {
-     "code": "Ambrosia",
-     "name": "Ragweed",
-     "type": "WEED",
-     "inSeason": true,
-     "upi": 2,
-     "category": "Low",
-     "color": {
-      "red": 0.5176471,
-      "green": 0.8117647,
-      "blue": 0.2
-     }
-    },
-    {
-     "code": "Grasses",
-     "name": "Grasses",
-     "type": "GRASS",
-     "inSeason": true,
-     "upi": 2,
-     "category": "Low",
-     "color": {
-      "red": 0.5176471,
-      "green": 0.8117647,
-      "blue": 0.2
-     }
-    },
-    {
-     "code": "Composites",
-     "name": "Composites",
-     "type": "WEED",
-     "inSeason": true,
-     "upi": 2,
-     "category": "Low",
-     "color": {
-      "red": 0.5176471,
-      "green": 0.8117647,
-      "blue": 0.2
-     }
-    }
-   ]
-  },
-  {
-   "date": "2026-12-08",
-   "index": 3.6,
-   "types": {
-    "WEED": {
-     "name": "Weed",
-     "inSeason": true,
-     "upi": 2,
-     "category": "Low",
-     "color": {
-      "red": 0.5176471,
-      "green": 0.8117647,
-      "blue": 0.2
-     }
-    },
-    "GRASS": {
-     "name": "Grass",
-     "inSeason": true,
-     "upi": 2,
-     "category": "Low",
-     "color": {
-      "red": 0.5176471,
-      "green": 0.8117647,
-      "blue": 0.2
-     }
-    }
-   },
-   "plants": [
-    {
-     "code": "Ambrosia",
-     "name": "Ragweed",
-     "type": "WEED",
-     "inSeason": true,
-     "upi": 2,
-     "category": "Low",
-     "color": {
-      "red": 0.5176471,
-      "green": 0.8117647,
-      "blue": 0.2
-     }
-    },
-    {
-     "code": "Grasses",
-     "name": "Grasses",
-     "type": "GRASS",
-     "inSeason": true,
-     "upi": 2,
-     "category": "Low",
-     "color": {
-      "red": 0.5176471,
-      "green": 0.8117647,
-      "blue": 0.2
-     }
-    },
-    {
-     "code": "Composites",
-     "name": "Composites",
-     "type": "WEED",
-     "inSeason": true,
-     "upi": 2,
-     "category": "Low",
-     "color": {
-      "red": 0.5176471,
-      "green": 0.8117647,
-      "blue": 0.2
-     }
-    }
-   ]
-  },
-  {
    "date": "2026-12-09",
-   "index": 5.2,
+   "index": 3.9,
    "types": {
-    "OVERALL": {
-     "name": "Overall",
+    "WEED": {
+     "name": "Weed",
      "inSeason": true,
-     "upi": 3,
-     "category": "Moderate",
+     "upi": 2,
+     "category": "Low",
      "color": {
-      "red": 1,
-      "green": 0.8,
-      "blue": 0
+      "red": 0.5176471,
+      "green": 0.8117647,
+      "blue": 0.2
+     }
+    },
+    "GRASS": {
+     "name": "Grass",
+     "inSeason": true,
+     "upi": 2,
+     "category": "Low",
+     "color": {
+      "red": 0.5176471,
+      "green": 0.8117647,
+      "blue": 0.2
      }
     }
    },
-   "plants": []
+   "plants": [
+    {
+     "code": "Ambrosia",
+     "name": "Ragweed",
+     "type": "WEED",
+     "inSeason": true,
+     "upi": 2,
+     "category": "Low",
+     "color": {
+      "red": 0.5176471,
+      "green": 0.8117647,
+      "blue": 0.2
+     }
+    },
+    {
+     "code": "Grasses",
+     "name": "Grasses",
+     "type": "GRASS",
+     "inSeason": true,
+     "upi": 2,
+     "category": "Low",
+     "color": {
+      "red": 0.5176471,
+      "green": 0.8117647,
+      "blue": 0.2
+     }
+    },
+    {
+     "code": "Composites",
+     "name": "Composites",
+     "type": "WEED",
+     "inSeason": true,
+     "upi": 2,
+     "category": "Low",
+     "color": {
+      "red": 0.5176471,
+      "green": 0.8117647,
+      "blue": 0.2
+     }
+    }
+   ]
   },
   {
    "date": "2026-12-10",
-   "index": 5.5,
+   "index": 0.6,
+   "types": {
+    "WEED": {
+     "name": "Weed",
+     "inSeason": true,
+     "upi": 1,
+     "category": "Very Low",
+     "color": {
+      "red": 0.0,
+      "green": 0.6,
+      "blue": 0.3
+     }
+    },
+    "GRASS": {
+     "name": "Grass",
+     "inSeason": true,
+     "upi": 1,
+     "category": "Very Low",
+     "color": {
+      "red": 0.0,
+      "green": 0.6,
+      "blue": 0.3
+     }
+    }
+   },
+   "plants": [
+    {
+     "code": "Ambrosia",
+     "name": "Ragweed",
+     "type": "WEED",
+     "inSeason": true,
+     "upi": 1,
+     "category": "Very Low",
+     "color": {
+      "red": 0.0,
+      "green": 0.6,
+      "blue": 0.3
+     }
+    },
+    {
+     "code": "Grasses",
+     "name": "Grasses",
+     "type": "GRASS",
+     "inSeason": true,
+     "upi": 1,
+     "category": "Very Low",
+     "color": {
+      "red": 0.0,
+      "green": 0.6,
+      "blue": 0.3
+     }
+    },
+    {
+     "code": "Composites",
+     "name": "Composites",
+     "type": "WEED",
+     "inSeason": true,
+     "upi": 1,
+     "category": "Very Low",
+     "color": {
+      "red": 0.0,
+      "green": 0.6,
+      "blue": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "index": 1.2,
    "types": {
     "OVERALL": {
      "name": "Overall",
      "inSeason": true,
-     "upi": 3,
-     "category": "Moderate",
+     "upi": 1,
+     "category": "Very Low",
      "color": {
-      "red": 1,
-      "green": 0.8,
-      "blue": 0
+      "red": 0.0,
+      "green": 0.6,
+      "blue": 0.3
      }
     }
    },
    "plants": []
   },
   {
-   "date": "2026-12-11",
-   "index": 4.0,
+   "date": "2026-12-12",
+   "index": 3.7,
+   "types": {
+    "OVERALL": {
+     "name": "Overall",
+     "inSeason": true,
+     "upi": 2,
+     "category": "Low",
+     "color": {
+      "red": 0.5176471,
+      "green": 0.8117647,
+      "blue": 0.2
+     }
+    }
+   },
+   "plants": []
+  },
+  {
+   "date": "2026-12-13",
+   "index": 2.5,
    "types": {
     "OVERALL": {
      "name": "Overall",
