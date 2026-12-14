@@ -9,7 +9,7 @@
 <title>Clearwater Weather</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b1220">
-<meta name="wx-build" content="20261214c">
+<meta name="wx-build" content="20261214d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -194,6 +194,8 @@ html.size-big #t-pol .pring svg{max-width:none;width:62px;height:auto}html.size-
 html.size-big #t-pol.pfit .prings{display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:var(--pcg,4px);row-gap:0}html.size-big #t-pol.pfit .pring:first-child{grid-column:1/-1;justify-self:center;margin-bottom:var(--pov,0px)}html.size-big #t-pol.pfit .pring svg{width:var(--pw,62px)}
 html.size-big #t-rain.rfit>h3{font-size:calc(11px*var(--rh,1));line-height:1;white-space:nowrap;justify-self:center;text-align:center}html.size-big #t-rain.rfit .v{font-size:calc(11.5px*var(--rv,1));line-height:1.08;justify-self:center;text-align:center}
 html.size-big #t-rain.rfit{grid-template-columns:1fr auto auto 1fr;grid-template-rows:auto auto auto auto;padding-left:2px;padding-right:2px;align-content:space-evenly;column-gap:6px}html.size-big #t-rain.rfit .tg svg{grid-column:2;grid-row:1;align-self:center;justify-self:end}html.size-big #t-rain.rfit>h3{grid-column:3;grid-row:1;align-self:center;justify-self:start}html.size-big #t-rain.rfit .v{grid-column:1/-1;grid-row:2}html.size-big #t-rain.rfit .l{grid-column:1/-1!important;justify-self:center;text-align:center;font-size:calc(9px*var(--rl,1));line-height:1.15}html.size-big #t-rain.rfit .l:nth-of-type(2){grid-row:3}html.size-big #t-rain.rfit .l:nth-of-type(3){grid-row:4}html.size-big #t-rain.rfit .l:nth-of-type(4){grid-row:5}
+html.tiles-measure #grid,html.tiles-p2 #grid{height:auto!important;grid-template-rows:auto auto}
+html.tiles-p2 #grid{margin-top:3px}
 </style>
 <script>(function(){
   let stored=null;try{stored=localStorage.getItem('wxSize')}catch(e){}
@@ -958,6 +960,7 @@ async function loadAlerts(){
   }catch(e){
     if(document.body.dataset.cached==='1'&&box.innerHTML.trim())return;
     box.innerHTML=`<div class="err">⚠ NWS alerts unavailable (${e.message})</div>`}
+  try{if(document.body.dataset.loaded)sizeLayout()}catch(e){}
 }
 let busy=false,last=0;
 function showFreshClock(){
@@ -1071,15 +1074,28 @@ function sizeLayout(){const key=layoutKey();if(key===sizeLayout.key)return;
   const unhide=layoutHide(['sky24']);
   try{
     const showHead=skipPaint(['days','grid']);try{topFit()}catch(e){}finally{showHead()}
-    $('dstart').style.height='0px';
-    document.querySelectorAll('#grid .tile').forEach(t=>t.style.zoom='');const Y=e=>e.getBoundingClientRect().top+scrollY-pageShift(),ds=$('dstart'),VH=innerHeight;
+    const Y=e=>e.getBoundingClientRect().top+scrollY-pageShift(),ds=$('dstart'),rd=$('radar'),VH=innerHeight;
+    const placeTiles=on2=>{
+      if(on2){if(g.nextElementSibling!==rd)rd.parentNode.insertBefore(g,rd)}
+      else if(g.nextElementSibling!==ds)ds.parentNode.insertBefore(g,ds);
+      document.documentElement.classList.toggle('tiles-p2',on2);
+    };
+    g.style.display='';placeTiles(false);g.style.height='';
+    g.querySelectorAll('.tile').forEach(t=>{t.style.zoom='';t.style.height='';t.classList.remove('rfit','pfit')});
+    document.documentElement.classList.add('tiles-measure');
+    ds.style.height='0px';
+    const overflow=Y(ds)>VH-2;
+    document.documentElement.classList.remove('tiles-measure');
     const solve=(set,m,T,v0,mn,mx)=>{const cl=v=>Math.max(mn,Math.min(mx,v));let a=cl(v0);set(a);let fa=m();let b=cl(a+40);set(b);let fb=m();for(let k=0;k<5;k++){const sl=(fb-fa)/((b-a)||1)||1,c=cl(b+(T-fb)/sl);if(Math.abs(c-b)<.3)break;a=b;fa=fb;b=c;set(b);fb=m()}return b};
-    solve(v=>g.style.height=v+'px',()=>Y(ds),VH-1,g.offsetHeight,120,1200);
+    if(overflow){g.style.display='none';placeTiles(true)}
+    else solve(v=>g.style.height=v+'px',()=>Y(ds),VH-1,g.offsetHeight||160,120,1200);
+    ds.style.height='0px';
     ds.style.height=Math.max(8,(VH-Y(ds))+6)+'px';
-    const rows=d.querySelectorAll('.d'),rd=$('radar');
+    const rows=d.querySelectorAll('.d');
     if(rows.length)solve(v=>rows.forEach(r=>r.style.lineHeight=v+'px'),()=>Y(rd),VH*1.33,30,22,80);daysFit();
-    radFit(2*innerHeight,200,2000);
+    if(overflow){g.style.display='';g.style.height=''}
     const showTiles=skipPaint(['days','radar']);try{tileFit()}finally{showTiles()}
+    radFit(2*innerHeight,overflow?72:200,2000);
   }finally{unhide()}
   if(Math.abs((window.RADH||178)-oldRH)>2&&window.radarUpdate)radarUpdate();pageRest();sizeLayout.key=key}
 // Max font in fixed 10-day rows: lock row heights, then binary-search a font size that fits worst-case text.
@@ -1196,9 +1212,10 @@ function ltgRender(){
    <div>${trend}</div></div>
    <div class="lr"><a class="ltgbtn" href="${live}" target="_blank" rel="noopener" aria-label="Open live lightning map"><span class="bi">⚡</span>Live map ›</a>${('Notification'in window)&&Notification.permission==='default'?'<button id="ltgbell" class="mini">🔔 Alert ≤10 mi</button>':''}</div>`;
   const bell=$('ltgbell');if(bell)bell.onclick=()=>Notification.requestPermission().then(ltgRender);
+  try{if(document.body.dataset.loaded)sizeLayout()}catch(e){}
 }
 function ltgInit(){
-  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=20261214c').catch(()=>{});
+  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=20261214d').catch(()=>{});
   if(QS.has('lightningdemo')){ltgDemo();ltgRender();return}
   try{LTG.strikes=(JSON.parse(localStorage.getItem(LTG.KEY)||'[]')).filter(s=>s&&s.ts).map(s=>{const [d,b]=distBear(s.lat,s.lon);return {...s,d,b}}).filter(s=>s.d<=LTG.R)}catch(e){}
   ltgRender();
