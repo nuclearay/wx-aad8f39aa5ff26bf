@@ -1,9 +1,9 @@
 // App shell for faster return visits, plus lightning notifications.
-// version 20261209a
+// version 20261214a
 // Navigations serve the cached page immediately, then a network read that bypasses the
 // HTTP cache (GitHub Pages max-age=600). If that copy differs, open windows load it once.
 // pollen.json is not handled here. It is republished on its own schedule and the page revalidates it.
-const SHELL='wx-shell-20261209a';
+const SHELL='wx-shell-20261214a';
 const SHELL_FILES=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
 
 function storedResponse(res,body){
