@@ -9,7 +9,7 @@
 <title>Clearwater Weather</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b1220">
-<meta name="wx-build" content="20261214b">
+<meta name="wx-build" content="20261214c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1013,14 +1013,16 @@ function pageShift(){const d=$('deck');if(!d)return 0;const m=/translateY\(([-\d
 function pageIndex(){return document.documentElement.dataset.page==='1'?1:0}
 function pageRest(){const d=$('deck');if(!d||d.classList.contains('dragging'))return;const y=pageIndex()?-innerHeight:0,next=y?`translateY(${y}px)`:'';if((d.style.transform||'')===next)return;const prev=d.style.transition;d.style.transition='none';d.style.transform=next;void d.offsetWidth;d.style.transition=prev}
 function pageTo(i){const d=$('deck');document.documentElement.dataset.page=i?'1':'0';if(!d)return;const y=i?-innerHeight:0;d.style.transition='none';void d.offsetWidth;d.style.transition='';d.style.transform=y?`translateY(${y}px)`:''}
-function pageSwipe(){const deck=$('deck');if(!deck||deck._pg)return;deck._pg=1;let pid=null,x0=0,y0=0,dx=0,dy=0,lock='';
+function pageSwipe(){const deck=$('deck');if(!deck||deck._pg)return;deck._pg=1;let pid=null,x0=0,y0=0,dx=0,dy=0,lock='',swallow=0;
   const modal=()=>{const m=$('mdet'),p=$('poldet');return (m&&!m.hidden)||(p&&!p.hidden)};
   const SWIPE=48;
+  // Swallow only the click the browser may synthesize from this swipe. Clear it on that click, and on the next turn if the browser never emits one, so the first tap on the new screen is not eaten.
+  const armSwallow=()=>{const n=++swallow;setTimeout(()=>{if(swallow===n)swallow=0},0)};
   deck.addEventListener('pointerdown',e=>{if(modal()||e.isPrimary===false||(e.button!=null&&e.button!==0)){pid=null;return}pid=e.pointerId;x0=e.clientX;y0=e.clientY;dx=0;dy=0;lock=''});
-  deck.addEventListener('pointermove',e=>{if(pid==null||e.pointerId!==pid)return;dx=e.clientX-x0;dy=e.clientY-y0;if(!lock&&Math.hypot(dx,dy)>12)lock=Math.abs(dx)>Math.abs(dy)?'x':'y';if(lock!=='y')return;if(e.cancelable)e.preventDefault();if(Math.abs(dy)<SWIPE)return;const next=dy<0?1:0;pid=null;if(next!==pageIndex())pageTo(next);deck._eat=1},{passive:false});
-  const end=e=>{if(pid==null||e.pointerId!==pid)return;pid=null;if(Math.abs(dy)>12||Math.abs(dx)>12)deck._eat=1};
+  deck.addEventListener('pointermove',e=>{if(pid==null||e.pointerId!==pid)return;dx=e.clientX-x0;dy=e.clientY-y0;if(!lock&&Math.hypot(dx,dy)>12)lock=Math.abs(dx)>Math.abs(dy)?'x':'y';if(lock!=='y'||lock==='done')return;if(e.cancelable)e.preventDefault();if(Math.abs(dy)<SWIPE)return;const next=dy<0?1:0;lock='done';if(next!==pageIndex())pageTo(next)},{passive:false});
+  const end=e=>{if(pid==null||e.pointerId!==pid)return;const moved=lock==='done'||Math.hypot(dx,dy)>12;pid=null;lock='';if(moved)armSwallow()};
   deck.addEventListener('pointerup',end);deck.addEventListener('pointercancel',end);
-  deck.addEventListener('click',e=>{if(deck._eat){deck._eat=0;e.preventDefault();e.stopPropagation()}},true);
+  deck.addEventListener('click',e=>{if(!swallow)return;swallow=0;e.preventDefault();e.stopPropagation()},true);
   let wheelAt=0;deck.addEventListener('wheel',e=>{if(modal()||Math.abs(e.deltaY)<Math.abs(e.deltaX)||Math.abs(e.deltaY)<24)return;e.preventDefault();const now=Date.now();if(now<wheelAt)return;wheelAt=now+500;const next=e.deltaY>0?1:0;if(next!==pageIndex())pageTo(next)},{passive:false});
   document.addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
   addEventListener('resize',()=>pageRest())}
@@ -1196,7 +1198,7 @@ function ltgRender(){
   const bell=$('ltgbell');if(bell)bell.onclick=()=>Notification.requestPermission().then(ltgRender);
 }
 function ltgInit(){
-  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=20261214b').catch(()=>{});
+  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=20261214c').catch(()=>{});
   if(QS.has('lightningdemo')){ltgDemo();ltgRender();return}
   try{LTG.strikes=(JSON.parse(localStorage.getItem(LTG.KEY)||'[]')).filter(s=>s&&s.ts).map(s=>{const [d,b]=distBear(s.lat,s.lon);return {...s,d,b}}).filter(s=>s.d<=LTG.R)}catch(e){}
   ltgRender();
